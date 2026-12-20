@@ -1,0 +1,19 @@
+# Human Anatomy (for Forensics) Resources
+
+## Knowledge
+
+- [Textbook: _Anatomy and Physiology 2e_, §1.6 "Anatomical Terminology" (OpenStax, Rice University)](https://openstax.org/books/anatomy-and-physiology-2e/pages/1-6-anatomical-terminology)
+  A free, peer-reviewed university textbook. This section covers anatomical position, directional and regional terms, body planes, body cavities and the abdominal quadrants. Use for: all the foundational vocabulary. The rest of the book follows, one body system per chapter.
+- [Article: "Forensic Autopsy", Menezes & Monteiro (StatPearls, NIH/NCBI Bookshelf)](https://www.ncbi.nlm.nih.gov/books/NBK539901/)
+  A peer-reviewed overview of what a medicolegal autopsy is and how it's done, including the external and internal examination and the standard incisions. Use for: tying anatomy to real forensic practice.
+
+## Wisdom (Communities)
+
+- [American Academy of Forensic Sciences: Careers in Forensic Science](https://www.aafs.org/careers-forensic-science)
+  The main professional body in the field, with 12 sections including Pathology/Biology and Anthropology. It has a Student Affiliate membership for students enrolled in a program that supports a forensic science career. Use for: understanding the disciplines, finding accredited (FEPAC) schools and, later, meeting practitioners.
+
+## Gaps
+
+- An open, high-trust guide to how wound locations are measured and recorded in real autopsy reports, for example distance from the top of the head and from the midline.
+- An interactive 3D anatomy viewer that's free and reputable.
+- A well-moderated online community of forensic students and practitioners, still to be vetted.
