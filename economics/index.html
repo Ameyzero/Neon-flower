@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Economics through real cases</title>
+<meta name="claude:search" content="Home page of a short-lesson beginner economics course in which every lesson starts from a real event or a chart of real data, covering micro and macro. Lists the lessons, reference sheets and trusted sources. Black and white with a mint field and a supply-and-demand graph.">
+<link rel="stylesheet" href="assets/course.css">
+</head>
+<body>
+
+<nav class="strip">
+  <span>Economics through real cases</span>
+  <span>Micro and macro, from zero</span>
+  <a href="reference/glossary.html">Glossary</a>
+</nav>
+
+<header class="hero">
+  <div class="field">
+    <h1>Economics through real cases</h1>
+    <p style="font-size:19px">Every lesson starts with something that really happened: a price spike, a jobs report, an interest-rate decision. Then you learn the one idea you need to explain it.</p>
+    <p><b>Why you're here.</b> To read economic news with confidence, make better money decisions, think clearly at work, and build a base for any course or exam you take later.</p>
+    <p><a class="btn primary" href="lessons/0001-why-eggs-cost-6.html">Start lesson 1</a></p>
+  </div>
+  <div class="plot">
+    <div id="demo"></div>
+    <p class="small">A preview of the simulator from lesson 1. Drag a slider.</p>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap read">
+    <h2 style="margin-top:0">Lessons</h2>
+    <ul class="list">
+      <li><span class="no">1</span><div><a href="lessons/0001-why-eggs-cost-6.html">Why eggs hit a record price</a><p>Micro. Supply, demand and equilibrium, through the 2025 bird-flu egg spike.</p></div></li>
+      <li class="soon"><span class="no">2</span><div><b class="t">Inflation and the CPI</b><p>Macro. When the whole basket gets more expensive, and how the news measures it. Coming next.</p></div></li>
+    </ul>
+
+    <h2>Reference</h2>
+    <ul class="list">
+      <li><span class="no">G</span><div><a href="reference/glossary.html">Glossary</a><p>Every term so far, in plain English with an example. Every lesson uses these exact meanings.</p></div></li>
+      <li><span class="no">S</span><div><a href="reference/supply-and-demand.html">Supply and demand cheat sheet</a><p>The four kinds of shift and what each does to price and quantity, plus what shifts each curve. Prints on one page.</p></div></li>
+    </ul>
+
+    <h2>Trusted sources</h2>
+    <ul class="list">
+      <li><span class="no">T</span><div><a href="https://openstax.org/books/principles-economics-3e/pages/1-introduction">OpenStax, <i>Principles of Economics 3e</i></a><p>A free, peer-reviewed intro textbook and the course's main text for definitions.</p></div></li>
+      <li><span class="no">T</span><div><a href="https://books.core-econ.org/the-economy/">CORE Econ, <i>The Economy 2.0</i></a><p>A free, data-driven intro textbook in micro and macro volumes, for a second explanation.</p></div></li>
+      <li><span class="no">D</span><div><a href="https://www.bls.gov/cpi/">Bureau of Labor Statistics</a> and <a href="https://fred.stlouisfed.org/">FRED</a><p>Official US prices, jobs and inflation data, and the standard free tool for charting it.</p></div></li>
+      <li><span class="no">C</span><div><a href="https://www.reddit.com/r/AskEconomics/">r/AskEconomics</a><p>A moderated Q&amp;A community for testing your explanations against economists' answers.</p></div></li>
+    </ul>
+
+    <section class="ask">
+      <h3>Your teacher is in the chat</h3>
+      <p>Ask me follow-up questions anytime, or say "next lesson" when you're ready.</p>
+    </section>
+  </div>
+</main>
+
+<script src="assets/charts.js"></script>
+<script>
+{
+  Market.mount(document.getElementById('demo'), {
+    demand: { base: 100, slope: 6 }, supply: { base: 70, slope: 6 },
+    x: { min: 40, max: 125, label: 'Eggs sold →', unit: 'eggs sold, index' },
+    y: { min: 0, max: 9, step: 1, label: 'Price per dozen' },
+    controls: [
+      { id: 'dhens', label: 'Hens lost to bird flu', side: 'supply', min: 0, max: 60, step: 1, value: 30, per: -0.7, fmt: v => v ? `${v} million` : 'none' },
+      { id: 'dhol', label: 'Extra holiday demand', side: 'demand', min: 0, max: 12, step: 1, value: 6, per: 1, fmt: v => v ? `+${v}` : 'none' },
+    ],
+  });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
