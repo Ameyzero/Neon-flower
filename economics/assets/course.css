@@ -1,0 +1,148 @@
+/* Shared stylesheet for every page in the economics course.
+   Theme: the passbook. Warm paper, ink, rupee-note green, a red pen for losses. */
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@500&display=swap");
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fbf8f1, #131512);
+  --ink: light-dark(#1c1f1a, #ebe8df);
+  --soft: light-dark(#5d6158, #a5a89f);
+  --rule: light-dark(#ddd8cb, #2f322c);
+  --panel: light-dark(#f1ece0, #1c1f1b);
+  --tag: light-dark(#1f6b4f, #5fc79a);      /* rupee green */
+  --tag-ink: light-dark(#ffffff, #0f1a14);
+  --ok: light-dark(#1f6b4f, #5fc79a);
+  --bad: light-dark(#b3261e, #ff8a80);
+  --head: "Fraunces", Georgia, "Times New Roman", serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --num: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+:root[data-theme=light] { color-scheme: light }
+:root[data-theme=dark] { color-scheme: dark }
+
+* { box-sizing: border-box; min-width: 0 }
+html { scroll-padding-top: 24px }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--body); overflow-x: clip }
+img, svg { max-width: 100% }
+
+.band { padding: clamp(28px, 4vw, 56px) max(5vw, 16px) }
+.wrap { max-width: 1100px; margin: 0 auto }
+.read { max-width: 680px }
+
+/* The green strip at the top of every page. */
+.tape {
+  background: var(--tag); color: var(--tag-ink);
+  padding: 10px max(5vw, 16px);
+  font: 600 16px/1.2 var(--head);
+  display: flex; flex-wrap: wrap; gap: 6px 20px; justify-content: space-between;
+}
+.tape a { color: inherit; text-decoration: none }
+.tape a:hover { text-decoration: underline }
+
+h1, h2, h3 { font-family: var(--head); font-weight: 700; line-height: 1.1; margin: 0 0 .4em }
+h1 { font-size: clamp(34px, 5.5vw, 50px) }
+h2 { font-size: clamp(26px, 3.6vw, 32px); margin-top: 1.6em }
+h3 { font-size: 21px; margin-top: 1.2em }
+p { margin: 0 0 1em }
+a { color: inherit; text-decoration-color: var(--tag); text-decoration-thickness: 2px; text-underline-offset: 3px }
+.lede { font-size: 20px; color: var(--soft) }
+.small { font-size: 14px; color: var(--soft) }
+sup.cite a { text-decoration: none; font-size: 13px; color: var(--soft) }
+sup.cite a:hover { color: var(--ink) }
+.num, td.n { font-family: var(--num); font-variant-numeric: tabular-nums }
+.gain { color: var(--ok) } .loss { color: var(--bad) }
+
+/* A formula, set on its own line. */
+.formula { font: 500 19px/1.5 var(--num); background: var(--panel); padding: 14px 18px; border-radius: 4px; margin: 0 0 1em; overflow-x: auto }
+
+/* Hero: text beside a figure. */
+.hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 56px); align-items: center }
+@media (max-width: 720px) { .hero { grid-template-columns: minmax(0, 1fr) } }
+/* A news headline, quoted. */
+.report {
+  background: var(--panel);
+  border-left: 6px solid var(--tag);
+  padding: 16px 20px;
+  font-size: 19px;
+  font-style: italic;
+  margin: 0 0 1em;
+}
+.report b { font-style: normal }
+
+/* Rule boxes: one idea each. */
+.rule { border-top: 3px solid var(--ink); padding-top: 12px; margin-top: 2em }
+.rule h3 { margin-top: 0 }
+
+/* Pairs of opposite terms, as rows. */
+.pairs { display: grid; gap: 0; margin: 1em 0; border-top: 1px solid var(--rule) }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 20px; padding: 12px 0; border-bottom: 1px solid var(--rule) }
+.pair dt { font: 700 22px/1.1 var(--head) }
+.pair dt span { font: 400 15px var(--body); color: var(--soft); margin-left: 6px }
+.pair dd { margin: 0; font-size: 15px; color: var(--soft) }
+.pair .ex { grid-column: 1 / -1; font-size: 15px }
+
+/* Lettered evidence marker, inline in text. */
+.mk {
+  display: inline-grid; place-items: center;
+  width: 1.5em; height: 1.5em; border-radius: 3px;
+  background: var(--tag); color: var(--tag-ink);
+  font: 700 .9em/1 var(--head); vertical-align: .05em;
+}
+
+/* Figures */
+figure { margin: 0 }
+figcaption { font-size: 14px; color: var(--soft); margin-top: 6px }
+.fig svg { display: block; width: 100%; height: auto; max-height: 78vh }
+
+/* Buttons and inputs */
+button, .btn {
+  font: 600 18px/1 var(--head);
+  min-height: 44px; padding: 0 18px;
+  border: 2px solid var(--ink); border-radius: 4px;
+  background: var(--bg); color: var(--ink); cursor: pointer;
+}
+button:hover { background: var(--panel) }
+button.primary { background: var(--tag); color: var(--tag-ink); border-color: var(--tag) }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--tag); outline-offset: 2px }
+input[type=text] {
+  font: 16px var(--body); min-height: 44px; padding: 0 10px; width: 100%;
+  border: 2px solid var(--rule); border-radius: 4px; background: var(--bg); color: var(--ink);
+}
+
+/* Callouts */
+.source, .ask { padding: 16px 20px; margin: 2em 0; border: 2px solid var(--ink); border-radius: 4px }
+.source h3, .ask h3 { margin-top: 0 }
+.ask { border-style: dashed }
+
+/* Course index lists */
+.list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule) }
+.list li { padding: 14px 0; border-bottom: 1px solid var(--rule); display: flex; gap: 14px; align-items: baseline }
+.list .mk { flex: none; font-size: 18px }
+.list a { font: 700 22px/1.1 var(--head) }
+.list p { margin: 4px 0 0; font-size: 15px; color: var(--soft) }
+.list .soon { color: var(--soft) }
+
+/* Tables in reference sheets */
+.scroll { overflow-x: auto }
+table { border-collapse: collapse; width: 100%; font-size: 15px }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--rule) }
+th { font: 700 17px var(--head); border-bottom: 2px solid var(--ink) }
+td:first-child { font-weight: 600 }
+
+footer { border-top: 1px solid var(--rule); color: var(--soft); font-size: 14px }
+
+@media print {
+  .tape, .ask, button, .no-print { display: none !important }
+  body { font-size: 12pt; background: #fff; color: #000 }
+  .band { padding: 12pt 0 }
+  a { text-decoration: none }
+  .report { border-left-color: #000 }
+  .pair, tr { break-inside: avoid }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important } }
+
+/* Big headline number on a stat card. */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 1em 0 }
+.stat { border: 2px solid var(--rule); border-radius: 4px; padding: 12px 14px }
+.stat b { display: block; font: 500 30px/1.1 var(--num) }
+.stat span { font-size: 14px; color: var(--soft) }
