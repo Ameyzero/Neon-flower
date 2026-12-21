@@ -18,6 +18,19 @@
 - Workspace root: /home/user/Neon-flower/mobile-security-teach/ (kept OUT of the
   neon-flower repo's source so we don't pollute it).
 
+## Build workflow (IMPORTANT — lessons must be self-contained)
+- The user views lessons on their PHONE via the Claude app's in-app browser. When a single
+  lesson opens there, sibling files (../assets/*.css, ../assets/*.js) and cross-file links
+  do NOT load — the lesson renders as unstyled plain text and the quiz is dead.
+- Therefore every lesson/reference HTML must be SELF-CONTAINED (inline <style> + <script>).
+- Single source of truth stays in assets/ (course.css, quiz.css, quiz.js). Author HTML with
+  marker pairs and inline via the build step:
+    <!-- build:css course.css quiz.css -->  ...  <!-- /build:css -->
+    <!-- build:js quiz.js -->               ...  <!-- /build:js -->
+  Then run:  python3 assets/build.py   (builds all lessons/ + reference/; idempotent)
+- Workflow for a new lesson: write it with the markers → run build.py → send the built file.
+- After editing any shared asset, re-run build.py to re-propagate into every lesson.
+
 ## Curriculum arc (tentative — revise as learning records accumulate)
 1. [done] The mobile attack surface — the map (where bugs live). ← Lesson 0001
 2. Why the device is hostile territory: the client-side trust boundary (deepen).
