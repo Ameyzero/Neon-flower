@@ -1,0 +1,211 @@
+/* ============================================================
+   Mobile Security course — shared stylesheet
+   Tufte-inspired: readable, calm, prints well, light + dark.
+   Linked by every lesson and reference doc.
+   ============================================================ */
+
+:root {
+  --ink:        #1a1a1a;
+  --ink-soft:   #4a4a4a;
+  --paper:      #fbfaf7;
+  --paper-2:    #f3f1ea;
+  --rule:       #d9d4c7;
+  --accent:     #0b5d69;   /* teal — links, headings accents */
+  --accent-2:   #9a3412;   /* rust — warnings */
+  --good:       #15803d;
+  --bad:        #b91c1c;
+  --code-bg:    #f4f2ec;
+  --insight-bg: #eef5f6;
+  --insight-br: #0b5d69;
+  --warn-bg:    #fbf0ec;
+  --warn-br:    #9a3412;
+  --maxw: 42rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink:        #e8e6e0;
+    --ink-soft:   #a9a69d;
+    --paper:      #16181c;
+    --paper-2:    #1e2126;
+    --rule:       #343842;
+    --accent:     #5fd3e3;
+    --accent-2:   #f59e6b;
+    --good:       #4ade80;
+    --bad:        #f87171;
+    --code-bg:    #1e2126;
+    --insight-bg: #15262a;
+    --insight-br: #5fd3e3;
+    --warn-bg:    #2a1c16;
+    --warn-br:    #f59e6b;
+  }
+}
+
+html { font-size: 18px; }
+
+body {
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.55;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 4rem 1.4rem 6rem;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---- Course chrome -------------------------------------------------- */
+.kicker {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin: 0 0 0.6rem;
+}
+
+h1 {
+  font-size: 2.1rem;
+  line-height: 1.12;
+  font-weight: 700;
+  margin: 0 0 0.4rem;
+  letter-spacing: -0.01em;
+}
+.subtitle {
+  font-style: italic;
+  color: var(--ink-soft);
+  font-size: 1.12rem;
+  margin: 0 0 2rem;
+}
+
+h2 {
+  font-size: 1.32rem;
+  margin: 2.6rem 0 0.7rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+h3 { font-size: 1.08rem; margin: 1.8rem 0 0.5rem; }
+
+p { margin: 0.7rem 0; }
+
+a { color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; }
+a:hover { opacity: 0.75; }
+
+strong { font-weight: 700; }
+em { font-style: italic; }
+
+code, kbd, samp {
+  font-family: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.86em;
+  background: var(--code-bg);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 0.9rem 1.1rem;
+  overflow-x: auto;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+
+/* ---- Callouts ------------------------------------------------------- */
+.callout {
+  border-left: 4px solid var(--rule);
+  background: var(--paper-2);
+  padding: 0.8rem 1.1rem;
+  margin: 1.4rem 0;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.97rem;
+}
+.callout .label {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.68rem;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 0.3rem;
+}
+.insight { background: var(--insight-bg); border-left-color: var(--insight-br); }
+.insight .label { color: var(--insight-br); }
+.warning { background: var(--warn-bg); border-left-color: var(--warn-br); }
+.warning .label { color: var(--accent-2); }
+
+/* ---- Attack-surface zone cards ------------------------------------- */
+.zones { display: grid; gap: 0.7rem; margin: 1.4rem 0; }
+.zone {
+  display: grid;
+  grid-template-columns: 2.4rem 1fr;
+  gap: 0.2rem 0.9rem;
+  align-items: start;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  background: var(--paper-2);
+}
+.zone .num {
+  grid-row: span 2;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: var(--accent);
+  line-height: 1.4;
+}
+.zone .z-title { font-weight: 700; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 0.98rem; }
+.zone .z-body { color: var(--ink-soft); font-size: 0.92rem; }
+.zone .z-body .tag {
+  display: inline-block; font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase;
+  background: var(--code-bg); color: var(--accent); border: 1px solid var(--rule);
+  padding: 0.05em 0.45em; border-radius: 999px; margin-left: 0.3rem;
+}
+
+/* ---- Citations & footer -------------------------------------------- */
+.cite { font-size: 0.82rem; color: var(--ink-soft); }
+sup.ref { font-size: 0.7rem; }
+sup.ref a { border: none; font-weight: 700; }
+
+.sources { font-size: 0.86rem; color: var(--ink-soft); }
+.sources ol { padding-left: 1.2rem; }
+.sources li { margin: 0.3rem 0; }
+
+.primary-source {
+  border: 1px dashed var(--accent);
+  border-radius: 10px;
+  padding: 0.9rem 1.1rem;
+  margin: 1.8rem 0;
+  background: var(--insight-bg);
+}
+.primary-source .label {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+  font-weight: 700; color: var(--accent); display: block; margin-bottom: 0.3rem;
+}
+
+.lesson-footer {
+  margin-top: 3.5rem; padding-top: 1.2rem; border-top: 2px solid var(--rule);
+  font-size: 0.9rem; color: var(--ink-soft);
+}
+.ask {
+  font-family: ui-sans-serif, system-ui, sans-serif; font-size: 0.92rem;
+  background: var(--paper-2); border: 1px solid var(--rule);
+  border-radius: 10px; padding: 0.8rem 1rem; margin: 1.6rem 0;
+}
+.ask strong { color: var(--accent); }
+
+.nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2rem; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 0.9rem; }
+
+/* ---- Print ---------------------------------------------------------- */
+@media print {
+  :root { --paper:#fff; --paper-2:#fff; --code-bg:#f3f3f3; --insight-bg:#f6f8f8; --warn-bg:#fbf4f1; }
+  body { max-width: none; padding: 0; color: #000; }
+  a { color: #000; }
+  .quiz, .nav, .ask { break-inside: avoid; }
+  .zone, .callout, .primary-source { break-inside: avoid; }
+}

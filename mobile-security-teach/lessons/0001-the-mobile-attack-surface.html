@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0001 · The Mobile Attack Surface</title>
+<link rel="stylesheet" href="../assets/course.css">
+<link rel="stylesheet" href="../assets/quiz.css">
+</head>
+<body>
+
+  <p class="kicker">Lesson 0001 · Foundations</p>
+  <h1>The Mobile Attack Surface</h1>
+  <p class="subtitle">Where bugs actually live — the map every hunter carries in their head.</p>
+
+  <p>Your mission is to <strong>find real vulnerabilities</strong> in mobile apps for bug
+  bounties and CTFs. Before any tool, the thing that separates a hunter who finds bugs from
+  one who flails is a <em>map</em>: when you open a new app, you need to know the handful of
+  places worth looking. This lesson gives you that map. It's the frame every later lesson
+  hangs on.</p>
+
+  <div class="callout insight">
+    <span class="label">The one idea to keep</span>
+    In mobile, <strong>the app runs on the attacker's device</strong>. That flips the usual
+    assumption: the user is not someone to protect the app <em>from the outside</em> — the
+    user <em>is</em> the adversary, holding the app in their hands, free to read it, modify
+    it, and watch everything it does.
+  </div>
+
+  <h2>The trust boundary</h2>
+  <p>A <a href="../reference/glossary.html">trust boundary</a> is the line between what a
+  defender controls and what an attacker controls. On a website, the server is on the
+  defender's side and the browser is the only thing exposed. On mobile, the <em>entire
+  app</em> — its code, its stored data, its memory while running — sits on the
+  <strong>attacker's</strong> side of the line. They own the hardware.</p>
+
+  <p>This single fact predicts most mobile findings: any secret, check, or decision the app
+  tries to keep <em>client-side</em> can be extracted or defeated. Real security has to live
+  on the <em>backend</em>, which the defender still controls. Hold that thought — it tells
+  you both where easy bugs hide (client-side) and where the valuable ones often are (a
+  backend trusting the client too much).</p>
+
+  <h2>The six zones</h2>
+  <p>Every mobile attack surface decomposes into six zones. Memorise these six — when you
+  pick up a target, you walk the list. (They map onto the
+  <a href="https://mas.owasp.org/MASVS/">OWASP MASVS</a> categories, the industry standard.<sup class="ref"><a href="#s1">1</a></sup>)</p>
+
+  <div class="zones">
+    <div class="zone">
+      <div class="num">1</div>
+      <div class="z-title">Local data storage <span class="tag">easiest wins</span></div>
+      <div class="z-body">What the app leaves on disk: files, databases, shared
+        preferences, the keychain, caches, and <em>logs</em>. Secrets and personal data
+        stored unprotected are the most common beginner finding.</div>
+    </div>
+    <div class="zone">
+      <div class="num">2</div>
+      <div class="z-title">Network &amp; transport</div>
+      <div class="z-body">Traffic between app and backend. Weak TLS, no
+        <a href="../reference/glossary.html">cert pinning</a>, secrets in requests,
+        sensitive data in the clear. You read and tamper with this through a proxy.</div>
+    </div>
+    <div class="zone">
+      <div class="num">3</div>
+      <div class="z-title">Platform &amp; IPC</div>
+      <div class="z-body">How the app exposes itself to <em>other</em> apps:
+        Android exported components, Intents and deep links; iOS URL schemes, universal
+        links, the pasteboard. Carelessly exposed = anyone's app can poke it.</div>
+    </div>
+    <div class="zone">
+      <div class="num">4</div>
+      <div class="z-title">WebViews &amp; embedded content</div>
+      <div class="z-body">In-app browsers. Dangerous when they load untrusted pages or
+        bridge JavaScript to native functions — a classic path to running attacker code
+        inside the app's trust.</div>
+    </div>
+    <div class="zone">
+      <div class="num">5</div>
+      <div class="z-title">Binary &amp; runtime</div>
+      <div class="z-body">The shipped code itself: hardcoded keys, business logic you can
+        read by decompiling, and client-side defences (root/jailbreak detection,
+        anti-tamper) you'll learn to bypass with Frida.</div>
+    </div>
+    <div class="zone">
+      <div class="num">6</div>
+      <div class="z-title">Backend / API <span class="tag">often the money</span></div>
+      <div class="z-body">The server the app talks to. The app is just a client; the API is
+        the real system. Broken auth, missing access checks, and over-trust of the client
+        live here — frequently the highest-paying bugs.</div>
+    </div>
+  </div>
+
+  <div class="callout warning">
+    <span class="label">Ethics — read before you ever run a tool</span>
+    Only test apps you <strong>own</strong>, deliberately-vulnerable <strong>practice
+    apps</strong>, <strong>CTF</strong> targets, or apps inside an
+    <strong>authorized bug bounty program's defined scope</strong>. Attacking anything else
+    — including a real app that merely looks interesting — is illegal and will get your
+    bounty account banned. This guardrail travels with you through every lesson.
+  </div>
+
+  <h2>Why this map earns its keep</h2>
+  <p>With these six zones you already have a workflow: open the app, walk zone 1 through 6,
+  and for each ask "what did the developer trust the client with that they shouldn't have?"
+  Almost every finding you'll ever write up is an answer to that question in one of these
+  six places. Everything we do next — unpacking an APK, intercepting traffic, hooking with
+  Frida — is just <em>tooling to investigate a specific zone</em>.</p>
+
+  <!-- ============ RETRIEVAL PRACTICE ============ -->
+  <div class="quiz" data-quiz>
+    <div class="q-head">Check yourself — recall, don't peek <span class="score"></span></div>
+
+    <div class="question">
+      <p class="prompt">Why is a mobile app's own device treated as hostile?</p>
+      <div class="options">
+        <button>The vendor controls that device</button>
+        <button data-correct>The attacker controls that device</button>
+        <button>The carrier controls that device</button>
+        <button>The backend controls that device</button>
+      </div>
+      <p class="explain">The app runs on hardware the user/attacker owns, so everything
+      client-side is readable and modifiable. That flipped trust boundary is the root of
+      most mobile findings.</p>
+    </div>
+
+    <div class="question">
+      <p class="prompt">A hardcoded API key ships inside the compiled app. Which zone?</p>
+      <div class="options">
+        <button>Network and transport</button>
+        <button>Local data storage</button>
+        <button>Platform and IPC</button>
+        <button data-correct>Binary and runtime</button>
+      </div>
+      <p class="explain">Anything baked into the shipped code is the binary &amp; runtime
+      zone — and because the device is hostile, that "secret" is extractable by decompiling.</p>
+    </div>
+
+    <div class="question">
+      <p class="prompt">An Android app exports an Activity any app can launch. Which zone?</p>
+      <div class="options">
+        <button data-correct>Platform and IPC</button>
+        <button>Network and transport</button>
+        <button>Binary and runtime</button>
+        <button>Backend and API</button>
+      </div>
+      <p class="explain">Exposing components to other apps (Intents, exported components,
+      deep links) is the platform &amp; IPC zone.</p>
+    </div>
+
+    <div class="question">
+      <p class="prompt">Where do hunters most often find the highest-paying bugs?</p>
+      <div class="options">
+        <button>The local cache surface</button>
+        <button>The device sensor surface</button>
+        <button data-correct>The backend API surface</button>
+        <button>The compiled binary surface</button>
+      </div>
+      <p class="explain">The app is just a client; the API is the real system. Broken auth
+      and missing access checks on a backend that over-trusts the client are high-value.</p>
+    </div>
+  </div>
+
+  <div class="primary-source">
+    <span class="label">Read this next (primary source)</span>
+    <a href="https://mas.owasp.org/MASVS/">OWASP MASVS — Mobile App Security Verification
+    Standard.</a> Skim the category list (Storage, Crypto, Auth, Network, Platform, Code,
+    Resilience). You'll recognise our six zones in it. This is the single most trusted
+    reference in mobile security<sup class="ref"><a href="#s1">1</a></sup> — you'll return to it constantly.
+  </div>
+
+  <div class="ask">
+    <strong>I'm your teacher — ask me.</strong> Anything unclear? Want a zone explained with
+    a concrete example app, a worked bug, or a diagram? Just ask in chat. Good questions to
+    fire back: <em>"show me a real example of a zone-1 bug"</em> or <em>"why doesn't cert
+    pinning actually stop me?"</em>
+  </div>
+
+  <div class="sources">
+    <h3>Sources</h3>
+    <ol>
+      <li id="s1"><a href="https://mas.owasp.org/MASVS/">OWASP Mobile Application Security
+        Verification Standard (MASVS)</a> — OWASP Mobile Application Security project,
+        the industry-standard framework these six zones map onto.</li>
+    </ol>
+  </div>
+
+  <div class="lesson-footer">
+    <div>Lesson 0001 · The Mobile Attack Surface · see also the
+      <a href="../reference/glossary.html">Glossary</a>.</div>
+    <div class="nav">
+      <span>← (start of course)</span>
+      <span><strong>Up next:</strong> Lesson 0002 — unpacking an app (APK vs IPA) &amp; reading it. <em>Ask me to generate it.</em></span>
+    </div>
+  </div>
+
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

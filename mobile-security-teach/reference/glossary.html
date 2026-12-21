@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossary · Mobile Security</title>
+<link rel="stylesheet" href="../assets/course.css">
+<style>
+  dl.gloss { margin: 1.5rem 0; }
+  dl.gloss dt {
+    font-family: ui-sans-serif, system-ui, sans-serif; font-weight: 700;
+    margin-top: 1.1rem; font-size: 1rem;
+  }
+  dl.gloss dt .plat {
+    font-size: 0.64rem; letter-spacing: 0.06em; text-transform: uppercase;
+    border: 1px solid var(--rule); border-radius: 999px; padding: 0.05em 0.5em;
+    margin-left: 0.4rem; color: var(--ink-soft); vertical-align: middle;
+  }
+  dl.gloss dd { margin: 0.25rem 0 0; color: var(--ink-soft); }
+  dl.gloss dd code { color: var(--ink); }
+  .az { columns: 1; }
+</style>
+</head>
+<body>
+  <p class="kicker">Reference · adhere to in every lesson</p>
+  <h1>Glossary</h1>
+  <p class="subtitle">The shared vocabulary of mobile security. Grows as the course does.</p>
+
+  <dl class="gloss">
+    <dt>Attack surface</dt>
+    <dd>The complete set of places an attacker can poke at an app. In mobile we group it
+        into six <strong>zones</strong> (see Lesson 0001). Finding bugs = scanning each zone.</dd>
+
+    <dt>Trust boundary</dt>
+    <dd>The line between code/data you control and code/data an adversary controls. In
+        mobile, <em>everything on the device sits on the attacker's side</em> of this line.</dd>
+
+    <dt>Client-side</dt>
+    <dd>Anything running on the device (the app itself). Inherently untrustworthy to a
+        defender, fully inspectable and modifiable by an attacker.</dd>
+
+    <dt>Server-side / backend</dt>
+    <dd>The remote API the app talks to. The defender <em>does</em> control this, so it's
+        where security must actually be enforced — and often where the best bugs live.</dd>
+
+    <dt>Static analysis</dt>
+    <dd>Examining an app <em>without running it</em>: unpacking the package, reading
+        decompiled code, strings, and resources.</dd>
+
+    <dt>Dynamic analysis</dt>
+    <dd>Examining an app <em>while it runs</em>: intercepting traffic, hooking functions,
+        tampering with its behaviour at runtime.</dd>
+
+    <dt>APK <span class="plat">Android</span></dt>
+    <dd>Android Package — the <code>.apk</code> file that installs an Android app. A ZIP
+        containing compiled code (DEX), resources, and the manifest.</dd>
+
+    <dt>IPA <span class="plat">iOS</span></dt>
+    <dd>iOS App Store Package — the <code>.ipa</code> file for an iOS app. Also a ZIP,
+        containing a signed Mach-O binary and resources.</dd>
+
+    <dt>Sandbox</dt>
+    <dd>OS-enforced isolation giving each app its own private storage and restricting what
+        it can touch. Both iOS and Android sandbox apps; bugs often live in what the app
+        <em>voluntarily</em> exposes through the sandbox wall.</dd>
+
+    <dt>IPC (Inter-Process Communication)</dt>
+    <dd>Mechanisms by which apps/components talk to each other. On Android: Intents,
+        exported Activities/Services/Providers, deep links. On iOS: URL schemes, universal
+        links, the pasteboard. A rich bug zone when exposed carelessly.</dd>
+
+    <dt>WebView</dt>
+    <dd>An embedded browser component inside a native app. Dangerous when it loads
+        untrusted content or bridges JavaScript to native code.</dd>
+
+    <dt>Cert(ificate) pinning</dt>
+    <dd>An app hardcoding which TLS certificate/key it will trust, to block interception.
+        A hurdle you'll learn to bypass for testing (not a real security boundary against a
+        determined attacker on their own device).</dd>
+
+    <dt>Frida</dt>
+    <dd>Dynamic instrumentation toolkit: injects into a running app so you can inspect and
+        rewrite its behaviour live. The workhorse of mobile dynamic analysis.</dd>
+
+    <dt>OWASP MASVS</dt>
+    <dd>Mobile App Security Verification Standard — the <em>what</em>: categories of
+        requirements that double as our map of the attack surface.</dd>
+
+    <dt>OWASP MASTG</dt>
+    <dd>Mobile App Security Testing Guide — the <em>how</em>: concrete test procedures per
+        platform.</dd>
+  </dl>
+
+  <p class="cite"><a href="../lessons/0001-the-mobile-attack-surface.html">← Back to Lesson 0001</a></p>
+</body>
+</html>
