@@ -1,0 +1,127 @@
+/* Shared stylesheet for every page in the Tiger Woods course.
+   Theme: Sunday afternoon. Cream scorecard paper, black ink, a deep fairway
+   green, and one accent of Sunday red. */
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@500&display=swap");
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fbf8f1, #101412);
+  --ink: light-dark(#16201b, #ebe8df);
+  --soft: light-dark(#5c665f, #a2aba4);
+  --rule: light-dark(#dcd6c6, #2b332e);
+  --panel: light-dark(#f2eee2, #18201c);
+  --green: light-dark(#0f4d32, #5fbf8a);
+  --tag: #c8102e;           /* Sunday red: the single accent */
+  --tag-ink: #ffffff;
+  --ok: light-dark(#17703a, #6fd08f);
+  --bad: light-dark(#b3261e, #ff8a80);
+  --head: "Fraunces", Georgia, "Times New Roman", serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+:root[data-theme=light] { color-scheme: light }
+:root[data-theme=dark] { color-scheme: dark }
+
+* { box-sizing: border-box; min-width: 0 }
+html { scroll-padding-top: 24px }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.6 var(--body); overflow-x: clip }
+img, svg { max-width: 100% }
+
+.band { padding: clamp(28px, 4vw, 56px) max(5vw, 16px) }
+.wrap { max-width: 1100px; margin: 0 auto }
+.read { max-width: 680px; margin: 0 auto }
+
+/* Scorecard strip across the top of every page. */
+.tape {
+  background: var(--green); color: var(--bg);
+  padding: 10px max(5vw, 16px);
+  font: 500 14px/1.2 var(--mono); letter-spacing: .04em; text-transform: uppercase;
+  display: flex; flex-wrap: wrap; gap: 6px 20px; justify-content: space-between;
+}
+.tape a { color: inherit; text-decoration: none }
+.tape a:hover { text-decoration: underline }
+
+h1, h2, h3 { font-family: var(--head); font-weight: 800; line-height: 1.08; margin: 0 0 .4em; letter-spacing: -.01em }
+h1 { font-size: clamp(38px, 6vw, 58px) }
+h2 { font-size: clamp(28px, 4vw, 36px); margin-top: 1.7em }
+h3 { font-size: 22px; font-weight: 600; margin-top: 1.2em }
+p { margin: 0 0 1em }
+a { color: inherit; text-decoration-color: var(--tag); text-decoration-thickness: 2px; text-underline-offset: 3px }
+.kicker { font: 500 13px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--tag); margin: 0 0 10px }
+.lede { font-size: 21px; color: var(--soft) }
+.small { font-size: 14px; color: var(--soft) }
+sup.cite a { text-decoration: none; font: 500 12px var(--mono); color: var(--tag) }
+sup.cite a:hover { text-decoration: underline }
+
+/* A quote from a primary source. */
+.quote { border-left: 4px solid var(--tag); margin: 1.4em 0; padding: 4px 0 4px 20px; font-size: 21px; font-style: italic }
+.quote cite { display: block; margin-top: 6px; font: 500 13px var(--mono); font-style: normal; color: var(--soft) }
+
+/* A margin-note style aside for golf terms. */
+.term { background: var(--panel); padding: 12px 16px; border-radius: 3px; font-size: 15px; margin: 1em 0 }
+.term b { font-family: var(--head) }
+
+/* Numbered steps, set like a scorecard row. */
+.steps { list-style: none; padding: 0; margin: 1.2em 0; counter-reset: s; border-top: 2px solid var(--ink) }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 3em minmax(0, 1fr); gap: 4px 12px; padding: 14px 0; border-bottom: 1px solid var(--rule) }
+.steps li::before { content: counter(s); font: 800 30px/1 var(--head); color: var(--tag) }
+.steps b { font: 600 21px var(--head) }
+.steps p { grid-column: 2; margin: 2px 0 0; font-size: 16px; color: var(--soft) }
+
+/* Two-column golf / life transfer table. */
+.transfer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-top: 2px solid var(--ink); margin: 1.2em 0 }
+.transfer > div { padding: 12px 14px 12px 0; border-bottom: 1px solid var(--rule); font-size: 16px }
+.transfer > div:nth-child(odd) { padding-right: 20px }
+.transfer .th { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--soft) }
+@media (max-width: 560px) { .transfer { grid-template-columns: minmax(0, 1fr) } .transfer .th:nth-child(2) { display: none } }
+
+/* Evidence box: what's proven vs story. */
+.evidence { border: 2px solid var(--green); border-radius: 4px; padding: 16px 20px; margin: 2em 0 }
+.evidence h3 { margin-top: 0; color: var(--green) }
+
+/* Buttons and inputs */
+button, .btn {
+  font: 600 17px/1 var(--head);
+  min-height: 44px; padding: 0 18px;
+  border: 2px solid var(--ink); border-radius: 4px;
+  background: var(--bg); color: var(--ink); cursor: pointer;
+}
+button:hover { background: var(--panel) }
+button.primary, .btn.primary { background: var(--tag); color: var(--tag-ink); border-color: var(--tag) }
+button:disabled { opacity: .45; cursor: default }
+button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible { outline: 3px solid var(--tag); outline-offset: 2px }
+input[type=text], textarea {
+  font: 16px var(--body); min-height: 44px; padding: 8px 10px; width: 100%;
+  border: 2px solid var(--rule); border-radius: 4px; background: var(--bg); color: var(--ink);
+}
+
+/* Callouts */
+.source, .ask { padding: 16px 20px; margin: 2em 0; border: 2px solid var(--ink); border-radius: 4px }
+.source h3, .ask h3 { margin-top: 0 }
+.ask { border-style: dashed }
+
+/* Index lists */
+.list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule) }
+.list li { padding: 14px 0; border-bottom: 1px solid var(--rule); display: flex; gap: 14px; align-items: baseline }
+.list .n { flex: none; font: 500 14px var(--mono); color: var(--tag); width: 2.2em }
+.list a { font: 600 22px/1.15 var(--head) }
+.list p { margin: 4px 0 0; font-size: 15px; color: var(--soft) }
+.list .soon { color: var(--soft) }
+
+/* Tables in reference sheets */
+.scroll { overflow-x: auto }
+table { border-collapse: collapse; width: 100%; font-size: 15px }
+th, td { text-align: left; vertical-align: top; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--rule) }
+th { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; border-bottom: 2px solid var(--ink) }
+td:first-child { font: 600 17px var(--head) }
+
+footer { border-top: 1px solid var(--rule); color: var(--soft); font-size: 14px }
+
+@media print {
+  .tape, .ask, button, .no-print { display: none !important }
+  body { font-size: 11.5pt; background: #fff; color: #000 }
+  .band { padding: 10pt 0 }
+  a { text-decoration: none }
+  .steps li, tr, .transfer > div { break-inside: avoid }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important } }

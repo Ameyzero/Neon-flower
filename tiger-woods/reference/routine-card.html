@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Routine card · Tiger Woods: mentality &amp; skill</title>
+<link rel="stylesheet" href="../assets/course.css">
+<style>
+  .card { border: 2px solid var(--ink); border-radius: 6px; padding: 22px 24px; margin: 1.4em 0 }
+  .fill { border-bottom: 1px solid var(--soft); min-height: 1.8em; margin: 4px 0 14px; font-size: 17px }
+  @media print { .card { break-inside: avoid } }
+</style>
+</head>
+<body>
+<nav class="tape">
+  <a href="../index.html">Tiger Woods: mentality &amp; skill</a>
+  <span>Reference · prints on one page</span>
+  <a href="glossary.html">Glossary</a>
+</nav>
+<main class="band">
+  <div class="read">
+    <p class="kicker">Reference · from Lesson 1</p>
+    <h1>The routine card</h1>
+
+    <h2 style="margin-top:.6em">The rules</h2>
+    <ol class="steps">
+      <li><b>Same steps, same order, same time</b><p>Harmon could stopwatch Tiger on the first green and the last and get the same number.</p></li>
+      <li><b>Under nerves, don't add</b><p>Extra looks and extra practice strokes only make room for second-guessing.</p></li>
+      <li><b>See it first</b><p>Tiger "plays in pictures": he saw the result before he moved.</p></li>
+      <li><b>Train it against distraction</b><p>Earl broke Tiger's routine on purpose so that, in the end, nothing could.</p></li>
+      <li><b>It works for ordinary people</b><p>2021 meta-analysis: routines improve performance, including under pressure, at every skill level.</p></li>
+    </ol>
+
+    <div class="card">
+      <h3 style="margin-top:0">My routine</h3>
+      <p class="small">Moment</p><div class="fill" id="m"></div>
+      <p class="small">1 · Picture</p><div class="fill" id="s0"></div>
+      <p class="small">2 · Prepare</p><div class="fill" id="s1"></div>
+      <p class="small">3 · Commit</p><div class="fill" id="s2"></div>
+      <p class="small">Target time (seconds) <span id="t"></span></p>
+    </div>
+    <p class="small no-print">If you built a routine in <a href="../lessons/0001-the-relentless-routine.html">Lesson 1</a> in this browser, it's filled in above. Print this page and keep it somewhere you'll see it.</p>
+
+    <p class="small">Sources: <a href="https://www.golfdigest.com/story/be-like-tiger-beat-pressure-with-a-relentless-routine">Harmon, Golf Digest</a> · <a href="https://golf.com/instruction/pre-shot-routine-butch-claude-harmon-iii/">Harmon, GOLF.com</a> · <a href="https://golf.com/news/tournaments/this-1992-news-segment-is-a-fascinating-insight-into-the-mind-of-tiger-woods/">1992 CBS segment</a> · <a href="https://doi.org/10.1080/1750984X.2021.1944271">Rupprecht et al. 2021</a></p>
+  </div>
+</main>
+<script src="../assets/routine.js"></script>
+<script>
+  const r = Routine.load('tw-routine-1');
+  if (r) {
+    document.getElementById('m').textContent = r.moment || '';
+    (r.steps || []).forEach((s, i) => { const el = document.getElementById('s' + i); if (el) el.textContent = s; });
+    const ts = (r.times || []).slice(-5);
+    if (ts.length) document.getElementById('t').textContent = '· ' + (ts.reduce((a, b) => a + b, 0) / ts.length).toFixed(1) + ' s';
+  }
+</script>
+</body>
+</html>
