@@ -1,0 +1,147 @@
+/* Shared stylesheet for every page in the mobman course (copied from the anatomy course so the two match).
+   Theme: evidence markers. White ground, black ink, evidence-tag yellow. */
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap");
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #121315);
+  --ink: light-dark(#16181b, #ecebe6);
+  --soft: light-dark(#5b5f66, #a3a6ab);
+  --rule: light-dark(#d9d9d6, #2e3034);
+  --panel: light-dark(#f4f4f1, #1b1d20);
+  --tag: #f5c400;          /* evidence-marker yellow: same in both themes */
+  --tag-ink: #16181b;
+  --skin: light-dark(#e9e4da, #3a3934);
+  --skin-edge: light-dark(#9c9587, #6f6b62);
+  --ok: light-dark(#17703a, #6fd08f);
+  --bad: light-dark(#b3261e, #ff8a80);
+  --head: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+:root[data-theme=light] { color-scheme: light }
+:root[data-theme=dark] { color-scheme: dark }
+
+* { box-sizing: border-box; min-width: 0 }
+html { scroll-padding-top: 24px }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.6 var(--body);
+  overflow-x: clip;
+}
+img, svg { max-width: 100% }
+
+/* Bands run full width; content column is narrow for reading. */
+.band { padding: clamp(28px, 4vw, 56px) max(5vw, 16px) }
+.wrap { max-width: 1100px; margin: 0 auto }
+.read { max-width: 680px }
+
+/* The yellow tape band at the top of every page. */
+.tape {
+  background: var(--tag);
+  color: var(--tag-ink);
+  padding: 10px max(5vw, 16px);
+  font: 600 17px/1.2 var(--head);
+  display: flex; flex-wrap: wrap; gap: 6px 20px; justify-content: space-between;
+}
+.tape a { color: inherit; text-decoration: none }
+.tape a:hover { text-decoration: underline }
+
+h1, h2, h3 { font-family: var(--head); font-weight: 700; line-height: 1.05; margin: 0 0 .4em }
+h1 { font-size: clamp(36px, 6vw, 52px) }
+h2 { font-size: clamp(28px, 4vw, 36px); margin-top: 1.6em }
+h3 { font-size: 22px; margin-top: 1.2em }
+p { margin: 0 0 1em }
+a { color: inherit; text-decoration-color: var(--tag); text-decoration-thickness: 3px; text-underline-offset: 3px }
+.lede { font-size: 20px; color: var(--soft) }
+.small { font-size: 14px; color: var(--soft) }
+sup.cite a { text-decoration: none; font-size: 13px; color: var(--soft) }
+sup.cite a:hover { color: var(--ink) }
+
+/* Hero: text beside the figure. */
+.hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 56px); align-items: center }
+@media (max-width: 720px) { .hero { grid-template-columns: minmax(0, 1fr) } }
+
+/* A report-style sentence, set like a typed case file. */
+.report {
+  background: var(--panel);
+  border-left: 6px solid var(--tag);
+  padding: 16px 20px;
+  font-size: 19px;
+  font-style: italic;
+  margin: 0 0 1em;
+}
+.report b { font-style: normal }
+
+/* Rule boxes: one idea each. */
+.rule { border-top: 3px solid var(--ink); padding-top: 12px; margin-top: 2em }
+.rule h3 { margin-top: 0 }
+
+/* Pairs of opposite terms, as rows. */
+.pairs { display: grid; gap: 0; margin: 1em 0; border-top: 1px solid var(--rule) }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 20px; padding: 12px 0; border-bottom: 1px solid var(--rule) }
+.pair dt { font: 700 22px/1.1 var(--head) }
+.pair dt span { font: 400 15px var(--body); color: var(--soft); margin-left: 6px }
+.pair dd { margin: 0; font-size: 15px; color: var(--soft) }
+.pair .ex { grid-column: 1 / -1; font-size: 15px }
+
+/* Lettered evidence marker, inline in text. */
+.mk {
+  display: inline-grid; place-items: center;
+  width: 1.5em; height: 1.5em; border-radius: 3px;
+  background: var(--tag); color: var(--tag-ink);
+  font: 700 .9em/1 var(--head); vertical-align: .05em;
+}
+
+/* Figures */
+figure { margin: 0 }
+figcaption { font-size: 14px; color: var(--soft); margin-top: 6px }
+.fig svg { display: block; width: 100%; height: auto; max-height: 78vh }
+
+/* Buttons and inputs */
+button, .btn {
+  font: 600 18px/1 var(--head);
+  min-height: 44px; padding: 0 18px;
+  border: 2px solid var(--ink); border-radius: 4px;
+  background: var(--bg); color: var(--ink); cursor: pointer;
+}
+button:hover { background: var(--panel) }
+button.primary { background: var(--tag); color: var(--tag-ink); border-color: var(--tag) }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--tag); outline-offset: 2px }
+input[type=text] {
+  font: 16px var(--body); min-height: 44px; padding: 0 10px; width: 100%;
+  border: 2px solid var(--rule); border-radius: 4px; background: var(--bg); color: var(--ink);
+}
+
+/* Callouts */
+.source, .ask { padding: 16px 20px; margin: 2em 0; border: 2px solid var(--ink); border-radius: 4px }
+.source h3, .ask h3 { margin-top: 0 }
+.ask { border-style: dashed }
+
+/* Course index lists */
+.list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule) }
+.list li { padding: 14px 0; border-bottom: 1px solid var(--rule); display: flex; gap: 14px; align-items: baseline }
+.list .mk { flex: none; font-size: 18px }
+.list a { font: 700 22px/1.1 var(--head) }
+.list p { margin: 4px 0 0; font-size: 15px; color: var(--soft) }
+.list .soon { color: var(--soft) }
+
+/* Tables in reference sheets */
+.scroll { overflow-x: auto }
+table { border-collapse: collapse; width: 100%; font-size: 15px }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--rule) }
+th { font: 700 17px var(--head); border-bottom: 2px solid var(--ink) }
+td:first-child { font-weight: 600 }
+
+footer { border-top: 1px solid var(--rule); color: var(--soft); font-size: 14px }
+
+@media print {
+  .tape, .ask, button, .no-print { display: none !important }
+  body { font-size: 12pt; background: #fff; color: #000 }
+  .band { padding: 12pt 0 }
+  a { text-decoration: none }
+  .report { border-left-color: #000 }
+  .pair, tr { break-inside: avoid }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important } }
