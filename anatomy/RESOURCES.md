@@ -7,6 +7,19 @@
 - [Article: "Forensic Autopsy", Menezes & Monteiro (StatPearls, NIH/NCBI Bookshelf)](https://www.ncbi.nlm.nih.gov/books/NBK539901/)
   A peer-reviewed overview of what a medicolegal autopsy is and how it's done, including the external and internal examination and the standard incisions. Use for: tying anatomy to real forensic practice.
 
+- [Article: "Anatomy, Abdomen and Pelvis: Abdomen" (StatPearls, NIH/NCBI Bookshelf)](https://www.ncbi.nlm.nih.gov/books/NBK553104/)
+  Lists the organs under each region of the abdomen. Use for: which structures lie beneath a surface spot.
+- [Article: "Penetrating Abdominal Trauma" (StatPearls, NIH/NCBI Bookshelf)](https://www.ncbi.nlm.nih.gov/books/NBK459123/)
+  Which organs stab and gunshot wounds injure, and why they kill. Use for: judging how dangerous an abdominal wound is.
+- [Study: "Penetrating thoracic stab wounds and the cardiac box" (2026, open access)](https://pmc.ncbi.nlm.nih.gov/articles/PMC12849326/)
+  A small hospital series testing whether wound location predicts heart injury. Use for: the limits of surface landmarks.
+- [Paper: "Perception in Chess", Chase & Simon (1973)](https://andymatuschak.org/prompts/Chase1973.pdf)
+  The classic study of how experts see chunks. Use for: the learning method behind lesson 2.
+- [Paper: "Does Far Transfer Exist?", Sala & Gobet (2017)](https://pmc.ncbi.nlm.nih.gov/articles/PMC5724589/)
+  Meta-analyses finding that skills rarely carry over to unrelated fields. Use for: keeping claims about learning honest.
+- [Video: "Pattern Recognition Is The Cheat Code To Becoming Good At Anything" (Dekosophy, 8 min)](https://youtu.be/dap2O7RdLAI)
+  The learner's own pick and the prompt for lesson 2. A popular explainer, not a research source: its claims about transfer are stronger than the evidence.
+
 ## Wisdom (Communities)
 
 - [American Academy of Forensic Sciences: Careers in Forensic Science](https://www.aafs.org/careers-forensic-science)

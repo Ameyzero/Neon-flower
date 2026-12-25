@@ -6,6 +6,10 @@
 //                                  "arrows":[{"x1":0,"y1":0,"x2":0,"y2":100,"a":"superior","b":"inferior"}]}'></div>
 //   <script src="../assets/figure.js"></script>
 //
+// Trunk close-up with shaded surface zones: {"crop":"trunk","zones":true}
+//   Optional "zoneLabels": false hides the names, for practice figures.
+//   Zones are the heart box plus the four abdominal quadrants.
+//
 // Coordinates use the figure's own space (viewBox -70 0 380 450).
 // The body's RIGHT side is on the viewer's LEFT (x < 120); the midline is x = 120.
 {
@@ -71,7 +75,34 @@
       lab(a.bx ?? a.x2, a.by ?? a.y2 + 18, a.b, a.anchorB ?? 'middle');
   };
 
+  // Surface zones of the trunk. Schematic: real borders vary between people.
+  const ZONES = [
+    { id: 'heart', name: 'HEART BOX', x: 103, y: 86, w: 34, h: 44 },
+    { id: 'ruq', name: 'RUQ', x: 78, y: 133, w: 42, h: 37 },
+    { id: 'luq', name: 'LUQ', x: 120, y: 133, w: 42, h: 37 },
+    { id: 'rlq', name: 'RLQ', x: 78, y: 170, w: 42, h: 40 },
+    { id: 'llq', name: 'LLQ', x: 120, y: 170, w: 42, h: 40 },
+  ];
+  let clipN = 0;
+  const zones = (labels = true) => {
+    const id = 'trunk-clip-' + (++clipN);
+    return `<clipPath id="${id}"><path d="M88 82 L152 82 Q162 84 159 98 L150 202 Q120 212 90 202 L81 98 Q78 84 88 82 Z"/></clipPath><g clip-path="url(#${id})">` +
+      ZONES.map(z => `<rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" fill="var(--tag)" fill-opacity="${z.id === 'heart' ? .55 : .22}" stroke="var(--ink)" stroke-width=".8"/>`).join('') + `</g>` +
+      (labels ? ZONES.map(z => `<text x="${z.id === 'heart' ? 120 : z.x < 100 ? 103 : 137}" y="${z.y + z.h / 2 + 2.5}" text-anchor="middle" font-size="${z.id === 'heart' ? 6.5 : 9}" font-weight="700" fill="var(--ink)" font-family="var(--head)">${z.name}</text>`).join('') : '');
+  };
+  const trunkSides = () => [['RIGHT', 60], ['LEFT', 180]].map(([t, x]) =>
+    `<text x="${x}" y="216" text-anchor="middle" font-size="6.5" font-weight="700" fill="var(--ink)" font-family="var(--head)">body's ${t}</text>`).join('');
+  const smallMarker = m =>
+    `<g><rect x="${m.x - 5}" y="${m.y - 5}" width="10" height="10" rx="1.5" fill="var(--tag)" stroke="#16181b" stroke-width=".8"/>` +
+    `<text x="${m.x}" y="${m.y + 2.8}" text-anchor="middle" font-size="8" font-weight="700" fill="#16181b" font-family="var(--head)">${m.id}</text></g>`;
+
   const render = (el, opts = {}) => {
+    if (opts.crop === 'trunk') {
+      el.innerHTML = `<svg viewBox="40 74 160 146" role="img" aria-label="${opts.label || 'Front view of the trunk'}">` +
+        body() + (opts.zones ? zones(opts.zoneLabels !== false) : '') + trunkSides() +
+        (opts.markers || []).map(smallMarker).join('') + `</svg>`;
+      return;
+    }
     const markers = (opts.markers || []).map(marker).join('');
     const arrows = (opts.arrows || []).map(arrow).join('');
     el.innerHTML =
